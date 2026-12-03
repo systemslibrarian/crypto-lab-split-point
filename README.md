@@ -20,7 +20,7 @@ Every verdict the page renders carries a `data-verdict` marker and turns on a va
 
 Use a DPF when two non-colluding parties need compact additive or XOR shares of a point function, including two-server PIR and some private measurement protocols. The construction trades communication for server work: each server still evaluates over the full domain.
 
-Do **not** use this demo as a cryptographic library or deploy this exact PIR where servers may collude. Do not use it when malicious servers must be detected; this construction provides query privacy, not answer integrity. It also does not implement multi-point, interval, comparison, incremental, verifiable, batched, single-server, or three-party FSS/PIR.
+Do **not** use this demo as a cryptographic library or deploy this exact PIR where servers may collude. Answer integrity requires a separate protocol. Verifiable FSS checks that client-provided shares represent an allowed function. The ordinary server returns the configured record width, while the generic XOR helper accepts any equal nonzero lengths. It also does not implement multi-point, interval, comparison, incremental, verifiable, batched, single-server, or three-party FSS/PIR.
 
 ## Live Demo
 
@@ -30,7 +30,7 @@ Move α and regenerate the two trees, step backward through their expansion, fet
 
 ## What Can Go Wrong
 
-- **Server collusion:** either key alone hides α — the page measures this as the lit count of one expanded share — and both keys together reconstruct the point function and reveal it.
+- **Server collusion:** the DPF security definition hides α from a server holding one key. The lit count illustrates one expanded share. Both keys together reconstruct the point function and reveal α.
 - **Malicious answers:** a server can corrupt the record without triggering a protocol failure. The page’s `shelf[α]` comparison is an external teaching oracle, not a PIR authentication mechanism, and it reports the corrupted byte count from the run that produced it.
 - **Malformed inputs:** out-of-domain α, invalid in-memory or serialized key fields, a shelf with the wrong shape, and mismatched server-answer lengths are rejected with named causes rather than coerced into a different key.
 - **Implementation leakage:** this inspectable TypeScript does not claim constant-time execution or side-channel resistance.
@@ -103,7 +103,7 @@ $$
 17 + 17\log_2 N + 1 = 290\text{ bytes}
 $$
 
-The Chor XOR baseline sends $N$ bits, or 8,192 bytes. DPF communication grows as $O(\lambda \log N)$ while each server’s `EvalAll` and shelf fold remain $O(N)$. Exact browser timing depends on the device and is reported after every fetch rather than presented as a benchmark.
+The basic Chor XOR baseline sends one bit per record per server. At 65,536 records that is 8,192 bytes per server and 16,384 bytes total in queries. The 16-byte records take 1,048,576 bytes to store. DPF communication grows as $O(\lambda \log N)$ while each server’s `EvalAll` and shelf fold remain $O(N)$. Exact browser timing depends on the device and is reported after every fetch rather than presented as a benchmark.
 
 ---
 

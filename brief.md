@@ -95,7 +95,7 @@ If `theme-sync` reports an adjacent-card collision after the card is placed, cha
 - Title: `Split Point`
 - Subtitle: `Function secret sharing · DPF · 2-server PIR`
 - Description: Watch two random-looking key trees unfold level by level, XOR their leaves into a single lit point, and use that point to pull one book off a 65,536-book shelf with a query smaller than one page.
-- Why it matters: The basic two-server PIR scheme is private, but its query is as long as the whole catalog — which is why Chor, Goldreich, Kushilevitz and Sudan treated it only as a starting point and published a two-server scheme with O(n^1/3) communication. Function secret sharing is what made "which record did you read" hideable at the size of real collections, and it is the building block the CFRG's private-measurement work reaches for.
+- Why it matters: The basic two-server PIR scheme is private, but the basic XOR query sends one bit per record to each server — which is why Chor, Goldreich, Kushilevitz and Sudan treated it only as a starting point and published a two-server scheme with O(n^1/3) communication. Function secret sharing is what made "which record did you read" hideable at the size of real collections, and it is the building block the CFRG's private-measurement work reaches for.
 
 ## §1 sections
 
@@ -115,7 +115,7 @@ If `theme-sync` reports an adjacent-card collision after the card is placed, cha
 
 **VISUAL SEMANTICS** — The lit leaf is the mechanism and appears only in the XOR row — except in collusion mode, where it appears inside a server's own view with ALARM styling ("SERVER SEES α"). Tamper mode: the retrieved record renders ALARM with the twin verdict "RETRIEVED — AND WRONG". The size meter is neutral. Icon + text + colour throughout.
 
-**EDGE CASES** — α outside the domain (reject); domain of size 1 (refuse; degenerate); an all-zero seed (allowed; shown); server answer of the wrong length (fail-closed); collusion with one key only (nothing leaks — show it); early-termination boundary when the record width exceeds the PRG block.
+**EDGE CASES** — α outside the domain (reject); domain of size 1 (refuse; degenerate); an all-zero seed (allowed; shown); empty or unequal-length answers (reconstruction refuses); collusion with one key only (nothing leaks — show it); early-termination boundary when the record width exceeds the PRG block.
 
 **EXTENSION SEAMS** — multi-point DPF; distributed comparison functions for range queries; verifiable DPF; k > 2 servers.
 

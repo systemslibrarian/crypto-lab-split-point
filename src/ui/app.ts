@@ -235,10 +235,16 @@ function retireFetchEvidence(status: string): void {
   resetFetchProgress();
 }
 
+function validShelfIndex(alpha: number): boolean {
+  return Number.isInteger(alpha) && alpha >= 0 && alpha < SHELF_SIZE;
+}
+
 async function fetchFromShelf(): Promise<void> {
+  const button = element<HTMLButtonElement>('fetch-record');
+  if (button.hasAttribute('aria-disabled')) return;
   const input = element<HTMLInputElement>('shelf-alpha');
   const alpha = input.valueAsNumber;
-  if (!Number.isInteger(alpha) || alpha < 0 || alpha >= SHELF_SIZE) {
+  if (!validShelfIndex(alpha)) {
     retireFetchEvidence(`Rejected: α must be an integer from 0 to ${SHELF_SIZE - 1}.`);
     input.setAttribute('aria-invalid', 'true');
     return;
@@ -247,8 +253,7 @@ async function fetchFromShelf(): Promise<void> {
   const generation = ++fetchGeneration;
   const tampered = element<HTMLInputElement>('tamper-toggle').checked;
   const colluding = element<HTMLInputElement>('collusion-toggle').checked;
-  const button = element<HTMLButtonElement>('fetch-record');
-  button.disabled = true;
+  button.setAttribute('aria-disabled', 'true');
   const progress0 = element<HTMLProgressElement>('server-zero-progress');
   const progress1 = element<HTMLProgressElement>('server-one-progress');
   const percent0 = element<HTMLOutputElement>('server-zero-percent');
@@ -310,7 +315,7 @@ async function fetchFromShelf(): Promise<void> {
       clearFetchEvidence(`Fetch failed closed: ${error instanceof Error ? error.message : String(error)}`);
     }
   } finally {
-    button.disabled = false;
+    button.removeAttribute('aria-disabled');
   }
 }
 
@@ -375,8 +380,16 @@ export function boot(): void {
   element<HTMLSelectElement>('size-domain').addEventListener('change', (event) => {
     renderMeter(Number((event.currentTarget as HTMLSelectElement).value));
   });
-  element<HTMLInputElement>('shelf-alpha').addEventListener('input', () => {
-    retireFetchEvidence('PIR evidence retired: the requested shelf index changed. Run a new fetch.');
+  const shelfIndex = element<HTMLInputElement>('shelf-alpha');
+  shelfIndex.addEventListener('input', () => {
+    const valid = validShelfIndex(shelfIndex.valueAsNumber);
+    const wasInvalid = shelfIndex.hasAttribute('aria-invalid');
+    if (valid) shelfIndex.removeAttribute('aria-invalid');
+    retireFetchEvidence(
+      wasInvalid && !valid
+        ? `Rejected: α must be an integer from 0 to ${SHELF_SIZE - 1}.`
+        : 'PIR evidence retired: the requested shelf index changed. Run a new fetch.'
+    );
   });
   element<HTMLInputElement>('tamper-toggle').addEventListener('change', () => {
     retireFetchEvidence('PIR evidence retired: the tamper setting changed. Run a new fetch.');

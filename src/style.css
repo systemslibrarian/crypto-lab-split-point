@@ -70,7 +70,7 @@ input[type="range"] { grid-column: 1 / -1; width: 100%; min-height: 28px; accent
 .button-primary:hover { background-color: #8be1fb; }
 .button-secondary { background-color: #172c35; color: var(--text); }
 .button-secondary:hover { border-color: var(--accent); background-color: #1c3945; }
-.button:disabled { cursor: not-allowed; color: #82959a; border-color: #40535a; background-color: #182328; }
+.button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; color: #82959a; border-color: #40535a; background-color: #182328; }
 .retirement { margin: .7rem 0; color: var(--amber); font: .78rem/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 
 .tree-stage { display: grid; width: 100%; max-width: 100%; min-width: 0; gap: .75rem; padding: 1rem; overflow-x: auto; border: 1px solid #3d626f; border-radius: 6px; background-color: #081318; }

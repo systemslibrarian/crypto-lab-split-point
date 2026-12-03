@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { expectVerdict } from './verdict-assertions';
 
@@ -107,6 +108,7 @@ test('skip link is first and targets the app', async ({ page }) => {
 });
 
 test('a blank shelf index is refused while explicit zero retrieves the first book', async ({ page }) => {
+  await page.setViewportSize({ width: 380, height: 850 });
   await page.goto('.');
   const input = page.locator('#shelf-alpha');
   await input.fill('');
@@ -115,9 +117,19 @@ test('a blank shelf index is refused while explicit zero retrieves the first boo
   await expect(page.locator('#retrieved-record')).toBeEmpty();
   await expect(page.locator('#server-zero-progress')).toHaveJSProperty('value', 0);
   await input.fill('0');
-  await page.getByRole('button', { name: 'Fetch privately' }).click();
-  await expect(page.locator('#retrieved-record')).toHaveText('00000000193e3ab51f37d0bf39b8eeb4', { timeout: 30000 });
   await expect(input).not.toHaveAttribute('aria-invalid');
+  await expect(page.locator('#fetch-status')).not.toContainText('Rejected');
+  const fetch = page.getByRole('button', { name: 'Fetch privately' });
+  await fetch.focus();
+  await fetch.press('Enter');
+  await expect(fetch).toBeDisabled();
+  await expect(fetch).toBeFocused();
+  await expect(page.locator('#retrieved-record')).toHaveText('00000000193e3ab51f37d0bf39b8eeb4', { timeout: 30000 });
+  await expect(fetch).toBeEnabled();
+  await expect(fetch).toBeFocused();
+  const result = await new AxeBuilder({ page }).include('#shelf-alpha').include('#retrieved-record')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
 });
 
 test('a singleton server share can light a different leaf from the requested index', async ({ page }) => {
