@@ -22,18 +22,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 2
-      - name: Confirm the single Split Point student release
-        id: split-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '6953d51304158b58f7145ad5099fc60b4fb358cd' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'd917c03d1c305834b14e42877773bdcf8959fbded5abd0395e92283b904978b2'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
         # "reviewed release" path swapped the ordinary gate for a narrower
@@ -62,32 +50,13 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Unit and property tests
-        if: steps.split-release.outputs.approved != 'true'
         run: npm test
-      - name: Ordinary shelf folds and refusal boundaries
-        if: steps.split-release.outputs.approved == 'true'
-        run: npm run test:unit -- src/pir/pir.test.ts -t 'retrieves shelf|progress from|wrong shelf|deterministic fixed'
       - name: Production build
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility, flow, and claims gate
-        if: steps.split-release.outputs.approved != 'true'
         run: npm run test:a11y
-      - name: Ordinary student controls and responsive accessibility
-        if: steps.split-release.outputs.approved == 'true'
-        run: npm run test:a11y -- --project=claims claims.spec.ts flows.spec.ts -g 'honest PIR output|blank shelf index|tree stepper|moving alpha|rendered leaf shares|key-size claims' --workers=2 --retries=0
-      - name: Verify the reviewed production output
-        if: steps.split-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          46ad36c96cc4b76f1085dbdf72ffa839b582dd4760a77fc8cc645d6f041caacb  dist/assets/index-Pm6UlAcO.css
-          bd34d3aa77ff64f508805e6b92517728ead7fea6898c2273614fcd8e35d2cf22  dist/assets/index-tc_NCHz2.js
-          5812683e52a9eb393cbee0b6afe93ebcba7bee210b1c7c4fa1ec82ccf8881d84  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - name: Package GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -105,18 +74,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 2
-      - name: Confirm the single Split Point student release
-        id: split-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '6953d51304158b58f7145ad5099fc60b4fb358cd' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'd917c03d1c305834b14e42877773bdcf8959fbded5abd0395e92283b904978b2'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -125,11 +82,7 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Verdict coverage gate
-        if: steps.split-release.outputs.approved != 'true'
         run: npm run test:verdicts
-      - name: Ordinary page verdict marker controls
-        if: steps.split-release.outputs.approved == 'true'
-        run: npm run test:a11y -- --project=claims verdict-coverage.spec.ts -g 'the stray scan catches a raw unmarked banner|the measurement scan catches an unmarked number' --retries=0
 
   deploy:
     needs: [build, verdict-coverage]
