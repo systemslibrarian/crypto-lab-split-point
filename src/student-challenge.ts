@@ -111,7 +111,7 @@ export function mountSplitChallenge(panel: HTMLElement): { dispose(): void } {
   const workspace = mountStudentWorkspace(section, {
     exercises,
     kind: 'Distinguish',
-    level: 'Intermediate',
+    level: 'Advanced',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Measure what one DPF key hides—and what two colluding server views reveal exactly.',
