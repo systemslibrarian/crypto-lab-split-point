@@ -78,6 +78,7 @@
           <p class="cl-hero-why-text">The basic two-server PIR scheme is private, but the basic XOR query sends one bit per record to each server — which is why Chor, Goldreich, Kushilevitz and Sudan treated it only as a starting point and published a two-server scheme with O(n<sup>1/3</sup>) communication. Function secret sharing takes the query down to a few hundred bytes, which makes “which record did you read?” hideable at the size of real collections, and underpins modern private-measurement systems.</p>
         </aside>
       </header>
+      <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
 
       <main>
         <section class="intro-band" aria-labelledby="intro-title">
@@ -88,7 +89,7 @@
           </div>
         </section>
 
-        <section class="lab-section mechanism" aria-labelledby="mechanism-title">
+        <section class="lab-section mechanism" id="tree-microscope" aria-labelledby="mechanism-title">
           <div class="section-heading">
             <div><p class="section-index">01 · TREE MICROSCOPE</p><h2 id="mechanism-title">One point, split across two trees</h2></div>
             <div class="verdict" id="tree-verdict" data-verdict="tree-point" role="status">Waiting for both leaf shares to be evaluated.</div>
@@ -126,7 +127,7 @@
           </details>
         </section>
 
-        <section class="lab-section shelf-section" aria-labelledby="shelf-title">
+        <section class="lab-section shelf-section" id="private-shelf" aria-labelledby="shelf-title">
           <div class="section-heading"><div><p class="section-index">02 · PRIVATE SHELF</p><h2 id="shelf-title">Fetch one of 65,536 records</h2></div><p class="section-kicker">Both servers scan everything. Neither receives α.</p></div>
           <div class="pir-flow" role="group" aria-label="Two-server private information retrieval flow">
             <div class="flow-node"><span class="flow-number">1</span><strong>CLIENT</strong><span>Gen(α) → k0, k1</span></div><span class="flow-arrow" role="img" aria-label="then"></span><div class="flow-node"><span class="flow-number">2</span><strong>TWO SERVERS</strong><span>XOR-fold the shelf</span></div><span class="flow-arrow" role="img" aria-label="then"></span><div class="flow-node"><span class="flow-number">3</span><strong>CLIENT</strong><span>answer0 XOR answer1</span></div>
@@ -163,7 +164,7 @@
           </aside>
         </section>
 
-        <section class="lab-section meter-section" aria-labelledby="meter-title">
+        <section class="lab-section meter-section" id="query-scale" aria-labelledby="meter-title">
           <div class="section-heading"><div><p class="section-index">03 · QUERY SCALE</p><h2 id="meter-title">Logarithmic keys, full-length baseline</h2></div></div>
           <div class="meter-layout">
             <label class="select-label" for="size-domain">Domain size<span class="select-wrap"><select id="size-domain"><option value="4">16 records</option><option value="8">256 records</option><option value="12">4,096 records</option><option value="16" selected>65,536 records</option></select><span class="select-chevron" aria-hidden="true"></span></span></label>
@@ -180,7 +181,7 @@
           <code id="meter-key-hex" class="visually-hidden"></code>
         </section>
 
-        <section class="lab-section threat-section" aria-labelledby="threat-title">
+        <section class="lab-section threat-section" id="trust-boundary" aria-labelledby="threat-title">
           <div class="section-heading"><div><p class="section-index">04 · TRUST BOUNDARY</p><h2 id="threat-title">Break the non-collusion assumption</h2></div></div>
           <div class="threat-grid">
             <label class="toggle-row collusion-toggle" for="collusion-toggle"><span><strong>Give one server both keys</strong><small>BROKEN mode · violates non-collusion</small></span><input id="collusion-toggle" type="checkbox" /></label>
@@ -197,8 +198,10 @@
           </div>
         </section>
 
-        <section class="references" aria-labelledby="references-title"><h2 id="references-title">Primary sources</h2><p><a href="https://doi.org/10.1007/978-3-642-55220-5_35">Gilboa &amp; Ishai, Distributed Point Functions and Their Applications (EUROCRYPT 2014)</a> · <a href="https://doi.org/10.1007/978-3-662-46803-6_12">Boyle, Gilboa &amp; Ishai, Function Secret Sharing (EUROCRYPT 2015)</a> · <a href="https://eprint.iacr.org/2018/707">Boyle, Gilboa &amp; Ishai, Function Secret Sharing: Improvements and Extensions</a> · <a href="https://doi.org/10.1109/SFCS.1995.492461">Chor et al., Private Information Retrieval (FOCS 1995)</a></p></section>
+        <section class="lab-section challenge-host" id="challenge-host" aria-label="Challenge panel"></section>
       </main>
+
+      <section id="lecture-reading" class="lecture-reading" aria-labelledby="lecture-reading-title"></section>
 
       <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
     </div>

@@ -1,9 +1,16 @@
 import { defineConfig } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 export default defineConfig({
   base: '/crypto-lab-split-point/',
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ fileName: 'split-point-python-kit.zip', prefix: 'split-point-python-kit' })
+  ],
   test: {
     include: ['src/**/*.test.ts'],
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],

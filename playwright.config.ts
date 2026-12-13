@@ -19,7 +19,7 @@ export default defineConfig({
   // ledger is a file rather than a Set, and why this is a project with
   // `dependencies:` rather than an ordinary test.
   projects: [
-    { name: 'claims', testMatch: /(?:claims|flows|verdict-coverage)\.spec\.ts$/ },
+    { name: 'claims', testMatch: /(?:claims|flows|verdict-coverage|reading)\.spec\.ts$/ },
     { name: 'a11y', testMatch: /a11y\.spec\.ts$/ },
     { name: 'verdict-ledger', testMatch: /verdict-ledger\.spec\.ts$/, dependencies: ['claims'] }
   ],

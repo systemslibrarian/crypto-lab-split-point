@@ -14,10 +14,14 @@ export interface StrayVerdict {
   text: string;
 }
 
-/** Every `data-verdict` the page can render, hidden containers included. */
+/** Every lab-owned `data-verdict` the page can render, hidden containers included.
+ * The shared Challenge owns and mutation-checks its own markers once in the
+ * immutable component; this legacy exhibit ledger covers only host-lab claims. */
 export async function renderedMarkers(page: Page): Promise<string[]> {
   return page.evaluate(() =>
-    Array.from(document.querySelectorAll('[data-verdict]'), (node) => node.getAttribute('data-verdict') ?? '')
+    Array.from(document.querySelectorAll('[data-verdict]'))
+      .filter((node) => node.closest('#challenge') === null)
+      .map((node) => node.getAttribute('data-verdict') ?? '')
   );
 }
 
@@ -26,6 +30,7 @@ export async function markerStatuses(page: Page): Promise<Record<string, string>
   return page.evaluate(() => {
     const seen: Record<string, string> = {};
     for (const node of Array.from(document.querySelectorAll('[data-verdict]'))) {
+      if (node.closest('#challenge') !== null) continue;
       const id = node.getAttribute('data-verdict') ?? '';
       const status = node.getAttribute('data-status') ?? '';
       if ((node.textContent ?? '').trim().length > 0 || status.length > 0) seen[id] = status;
@@ -37,7 +42,9 @@ export async function markerStatuses(page: Page): Promise<Record<string, string>
 /** Every `data-claim` measurement marker the page can render. */
 export async function renderedClaims(page: Page): Promise<string[]> {
   return page.evaluate(() =>
-    Array.from(document.querySelectorAll('[data-claim]'), (node) => node.getAttribute('data-claim') ?? '')
+    Array.from(document.querySelectorAll('[data-claim]'))
+      .filter((node) => node.closest('#challenge') === null)
+      .map((node) => node.getAttribute('data-claim') ?? '')
   );
 }
 
@@ -46,6 +53,7 @@ export async function claimValues(page: Page): Promise<Record<string, string>> {
   return page.evaluate(() => {
     const seen: Record<string, string> = {};
     for (const node of Array.from(document.querySelectorAll('[data-claim]'))) {
+      if (node.closest('#challenge') !== null) continue;
       const id = node.getAttribute('data-claim') ?? '';
       const value = node.getAttribute('data-value') ?? '';
       if ((node.textContent ?? '').trim().length > 0) seen[id] = value;
@@ -130,6 +138,7 @@ export async function findStrayVerdicts(page: Page): Promise<StrayVerdict[]> {
     };
 
     for (const node of Array.from(document.querySelectorAll('body *'))) {
+      if (node.closest('#challenge') !== null) continue;
       if (node.closest('[data-verdict]') !== null) continue;
       if ((node as HTMLElement).getClientRects().length === 0) continue;
 

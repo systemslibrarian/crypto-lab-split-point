@@ -4,6 +4,8 @@
 
 Split Point is an interactive implementation of the two-party distributed point function (DPF) from Boyle, Gilboa, and Ishai and its application to two-server XOR private information retrieval (PIR). A client splits the function “return 1 only at index α” into two compact keys. Each server expands one key over the public shelf, folds the selected record shares, and returns one answer; XORing the answers recovers `shelf[α]` without either non-colluding server receiving α.
 
+Its Challenge lets students write a Python distinguisher for two fair public target indices. One exercise exposes one fixed server’s copied key view and measures the computational half baseline; the other exposes both copied views and lets the student reconstruct the selected point exactly.
+
 The teaching implementation supports domains from $2^4$ through $2^{16}$. Its pseudorandom generator uses real AES-128-CTR from the [`@noble/ciphers`](https://github.com/paulmillr/noble-ciphers) library — pinned `^2.0.1`, a major version past its latest independent audit ("at version 1.0.0, in Sep 2024, independently, by [cure53]", scope "everything"), so the release this lab ships is not the audited one. The synchronous library API keeps every tree step inspectable in the browser; it is not simulated math. This is not production cryptography: the TypeScript favors inspection over side-channel resistance, has not received a security audit, and keeps ephemeral keys only in browser memory.
 
 ## Exhibits
@@ -13,6 +15,7 @@ The teaching implementation supports domains from $2^4$ through $2^{16}$. Its ps
 3. **Query Scale** — compare one measured serialized DPF key with the full-domain Chor XOR query and verify that the displayed key parts sum to the measured total.
 4. **Collusion** — deliberately give both keys to one server and watch α become visible inside that server’s view. With one key, the panel reports how many leaves its share lights. Even when only one leaf is lit, its position can differ from α. The two leaf rows together reconstruct α. The server receipts check the count of selected records against the fold.
 5. **Tampering** — flip one bit in a server answer. Every privacy condition still passes, but the client retrieves the wrong record because this PIR does not authenticate answers. The page names the damage from that run: how many bytes of the record differ, and that reconstruction raised nothing.
+6. **Challenge** — implement `def adversary(oracle) -> int:` in Python. Compare a one-key privacy experiment with the exact target recovery available when both server views collude.
 
 Every verdict the page renders carries a `data-verdict` marker and turns on a value the page computed, and every number it renders **in a result region** carries a `data-claim` marker with the measurement behind the words in `data-value`. One figure sits outside that rule on purpose: the elapsed time in `#fetch-status`, which reports how long this device took rather than anything the protocol determines, and which `verdict-scan.ts` excludes by scanning result regions rather than status prose. The scope is written into the checker, not assumed. None of the marked claims is a fixed string, and the key-size meter states the parts it measured for the domain actually selected, not the default one.
 
@@ -40,14 +43,14 @@ Move α and regenerate the two trees, step backward through their expansion, fet
 
 Distributed point functions are a compact foundation for two-server PIR and function secret sharing. The line of work starts with Gilboa and Ishai’s DPF formulation and PIR application, continues through Boyle, Gilboa, and Ishai’s FSS constructions and improved early-termination DPF, and appears as a building block in private telemetry and measurement systems. The VDAF draft’s incremental DPF is a different construction and is not implemented here.
 
-Primary sources:
+## Primary Sources
 
-- [Gilboa & Ishai, “Distributed Point Functions and Their Applications,” EUROCRYPT 2014](https://doi.org/10.1007/978-3-642-55220-5_35)
-- [Boyle, Gilboa & Ishai, “Function Secret Sharing,” EUROCRYPT 2015](https://doi.org/10.1007/978-3-662-46803-6_12)
-- [Boyle, Gilboa & Ishai, “Function Secret Sharing: Improvements and Extensions”](https://eprint.iacr.org/2018/707)
-- [Chor, Goldreich, Kushilevitz & Sudan, “Private Information Retrieval,” FOCS 1995](https://doi.org/10.1109/SFCS.1995.492461)
+- **Tree Microscope, Query Scale and Challenge.** Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” *Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security*, 2016, pp. 1292–1303. [doi:10.1145/2976749.2978429](https://doi.org/10.1145/2976749.2978429). The library copy is the saved 2018 full version titled “Function Secret Sharing: Improvements and Extensions.”
+- **Private Shelf, Trust Boundary and Challenge.** Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” *Lecture Notes in Computer Science*, 2014, pp. 640–658. [doi:10.1007/978-3-642-55220-5_35](https://doi.org/10.1007/978-3-642-55220-5_35)
+- **Tree Microscope and Challenge.** Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” *Lecture Notes in Computer Science*, 2015, pp. 337–367. [doi:10.1007/978-3-662-46803-6_12](https://doi.org/10.1007/978-3-662-46803-6_12)
+- **Private Shelf and Query Scale.** B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” *Proceedings of IEEE 36th Annual Foundations of Computer Science*, 1995, pp. 41–50. [doi:10.1109/SFCS.1995.492461](https://doi.org/10.1109/SFCS.1995.492461)
 
-**Sources reviewed 15 November 2026:** every link above was resolved and its title and authors checked against the publisher's record. The first two DOIs were corrected — both pointed at a different chapter of the right proceedings volume (`…55220-5_26` opens Durvaux, Standaert & Veyrat-Charvillon, “How to Certify the Leakage of a Chip?”, and `…46803-6_20` opens Chen, Gay & Wee, “Improved Dual System ABE in Prime-Order Groups via Predicate Encodings”). The citation text was right in both cases.
+**Sources reviewed 15 November and rechecked 12 December 2026:** every paper above was read in the Crypto Papers library, and each DOI’s title, authors, venue and pages were checked against Crossref. The first two historical DOI repairs remain in place — both had pointed at a different chapter of the right proceedings volume (`…55220-5_26` opens Durvaux, Standaert & Veyrat-Charvillon, “How to Certify the Leakage of a Chip?”, and `…46803-6_20` opens Chen, Gay & Wee, “Improved Dual System ABE in Prime-Order Groups via Predicate Encodings”). The CCS citation uses Crossref’s published title while the library copy is the expanded saved version.
 
 ## How to Run Locally
 
@@ -67,6 +70,8 @@ npx playwright install --with-deps chromium
 npm run test:a11y
 ```
 
+The Challenge lazy-loads shared component release `2026.12.10.1` from immutable commit `b70969fc88ded0ca8c983a9d1874f720072fbbd8` and self-hosted Pyodide `314.0.8` only on the first Run. The dependency-free `python/` kit contains `oracle.py`, `run_game.py`, starters, a worked solution, shared helpers, cross-runtime fixtures and tests. The browser remains authoritative for fresh keys from the existing AES-based DPF implementation.
+
 ## Related Demos
 
 - [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) — the single-server PIR boundary this lab deliberately does not cross.
@@ -75,9 +80,9 @@ npm run test:a11y
 
 ## Build & Verify
 
-The repository has **59 cryptographic and browser checks**: 30 Vitest unit/property tests and 29 Playwright browser tests, plus nine build-enforced maintenance checks. Unit tests cover every supported domain size with a rejection-sampled α that is uniform for any bound rather than only for the divisors of its draw width, independent point-vector reconstruction, single-point versus full-domain evaluation, strict serialization, rejection of malformed in-memory keys, server API isolation, progressive and synchronous PIR reconstruction, the measured fold count each server's own share produces, the single-key view, record widths beyond one AES block, malformed inputs, collusion, and answer tampering. Browser tests also prove completed and in-flight PIR evidence is retired when any controlling input changes. Current measured core coverage is 96.69% statements, 98.26% lines, 98.07% functions, and 93.33% branches.
+The repository has **45 Vitest unit/property tests, 4 Python-kit tests and 36 Playwright browser/accessibility tests**, plus nine build-enforced maintenance checks and 16 Tier A Challenge source mutations. Unit tests cover every supported domain size with a rejection-sampled α that is uniform for any bound rather than only for the divisors of its draw width, independent point-vector reconstruction, single-point versus full-domain evaluation, strict serialization, rejection of malformed in-memory keys, server API isolation, progressive and synchronous PIR reconstruction, the measured fold count each server's own share produces, the single-key view, record widths beyond one AES block, malformed inputs, collusion, answer tampering, the Challenge oracle contract and the shared reading data. Browser tests also prove completed and in-flight evidence is retired when any controlling input changes. Current measured core coverage is 96.69% statements, 98.26% lines, 98.07% functions, and 93.33% branches.
 
-There are **0 published known-answer tests** for this exact randomized BGI tree-DPF variant: a search of the primary paper and appendices found proofs and algorithms but no fixed seed/key/output vectors. No vectors were invented. Correctness instead uses randomized properties at every supported domain size plus an independent naive point vector compared leaf by leaf.
+There are **0 published known-answer tests** for this exact randomized BGI tree-DPF variant: a search of the primary paper and appendices found proofs and algorithms but no fixed seed/key/output vectors. No vectors were invented. Correctness instead uses randomized properties at every supported domain size plus an independent naive point vector compared leaf by leaf. The Python kit’s frozen JSON is explicitly an oracle-adapter fixture; it pins the cross-runtime schema and point-vector relation, not a cryptographic KAT.
 
 The Playwright suite builds before serving and checks the production bundle on the fleet-unique port `4698`. It includes rendered mathematical claims, honest/tampered/colluding flows, retirement and no-op behavior, `[hidden]` containment, desktop/mobile reflow, axe WCAG 2.1 A/AA, arithmetic text contrast, and per-side non-text control contrast.
 

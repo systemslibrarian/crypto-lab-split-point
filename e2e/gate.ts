@@ -110,4 +110,19 @@ export async function driveAllStates(page: Page, label: string): Promise<void> {
   const closedScope = page.locator('.scope-columns details').nth(1);
   await closedScope.locator('summary').click();
   await scan(page, `${label}: non-goals disclosed`);
+
+  await expect(page.locator('#lecture-reading')).toBeVisible();
+  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+  await page.locator('#student-exercise').selectOption('both-keys');
+  const worked = page.locator('#student-worked');
+  if ((await worked.getAttribute('open')) === null) await worked.locator('summary').click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await scan(page, `${label}: Challenge result and Further reading`);
+  await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    return 2\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await scan(page, `${label}: Challenge error`);
 }
