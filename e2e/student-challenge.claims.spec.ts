@@ -3,11 +3,16 @@ import { boot } from './gate';
 
 const BOTH_KEYS_SOLUTION = `def adversary(oracle) -> int:
     sample = oracle.key()
-    left = sample["keys"][0]["share"]
-    right = sample["keys"][1]["share"]
+    left = sample["keys"][0]["share"]    # server 0's share
+    right = sample["keys"][1]["share"]   # server 1's share
+    # The two shares are equal at every index except the target index.
+    # So their XOR has exactly one 1, and it is at the target index.
     point = xor(left, right).index(1)
     return 0 if point == sample["targets"][0] else 1
 `;
+
+// The worked program with its idea removed: it reads one share only.
+const ONE_SHARE_CONTROL = BOTH_KEYS_SOLUTION.replace('point = xor(left, right).index(1)', 'point = right.index(1)');
 
 async function enter(page: Page): Promise<void> {
   await boot(page);
@@ -74,6 +79,14 @@ test.describe('Python Challenge', () => {
     expect(await runBatch(page, 20)).toBe(20);
     await expect(page.locator('#student-success')).toHaveAttribute('data-value', '1');
 
+    // Without the XOR, one share is right about half the time: outside 30..70 of
+    // 100 has chance below 10^-4 for each of these two batches.
+    expect(ONE_SHARE_CONTROL).not.toBe(BOTH_KEYS_SOLUTION);
+    await page.locator('#student-code').fill(ONE_SHARE_CONTROL);
+    const controlWins = await runBatch(page, 100);
+    expect(controlWins).toBeGreaterThan(29);
+    expect(controlWins).toBeLessThan(71);
+
     await select(page, 'one-key');
     await page.locator('#student-code').fill('def adversary(oracle) -> int:\n    return 0\n');
     const baselineWins = await runBatch(page, 100);
@@ -111,6 +124,9 @@ test.describe('Python Challenge', () => {
     for (const [source, message] of [
       ['def adversary(oracle) -> int:\n    return 2\n', 'must return the number 0 or 1'],
       ['def adversary(oracle) -> int:\n    oracle.key()\n    oracle.key()\n    return 0\n', 'key may be called once'],
+      ['def adversary(oracle) -> int:\n    oracle.key(3)\n    return 0\n', 'key takes no argument'],
+      ['def adversary(oracle) -> int:\n    s = oracle.key()\n    try:\n        oracle.key()\n    except Exception:\n        pass\n    return 0\n', 'key may be called once'],
+      ['def adversary(oracle) -> int:\n    oracle.key()\n    return 1.0\n', 'must return the number 0 or 1'],
       ["def adversary(oracle) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
     ] as const) {
       await page.locator('#student-code').fill(source);

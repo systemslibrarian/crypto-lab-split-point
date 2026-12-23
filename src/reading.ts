@@ -56,9 +56,9 @@ export const READING_DATA = {
       { paper: 'dpf', why: 'The privacy definition is explicitly a one-key view, so giving one server both keys leaves that model.' },
     ],
     challenge: [
-      { paper: 'optimizedFss', why: 'The single-key secrecy claim is computational, while full-domain evaluation of both keys reconstructs the shared point.' },
-      { paper: 'dpf', why: 'The original DPF definition and PIR reduction identify which target information one server’s copied key should hide.' },
-      { paper: 'fss', why: 'The chosen-functions security game motivates the fair hidden-index experiment used by the Challenge.' },
+      { paper: 'optimizedFss', why: 'One key alone hides the point function, and the outputs of the two keys add up to it. The construction is built from a pseudorandom generator (here AES), so the hiding rests on AES.' },
+      { paper: 'dpf', why: 'The first definition of a DPF and its use for two-server PIR: why one server’s key should not show the index.' },
+      { paper: 'fss', why: 'Its security game: two functions are chosen, and the adversary must tell which one a key was made for. The first exercise plays this game with targets 3 and 12.' },
     ],
   },
   labels: {

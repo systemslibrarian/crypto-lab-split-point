@@ -119,6 +119,8 @@ input[aria-invalid="true"] { border-color: var(--alarm); box-shadow: 0 0 0 1px v
 .scope-band { display: grid; grid-template-columns: .75fr 1.25fr; gap: 2rem; padding: 2.4rem 0; }.scope-band > div:first-child > p:last-child { color: var(--text-dim); line-height: 1.65; }.scope-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }.scope-columns details { border: 1px solid var(--border); border-radius: 6px; padding: 0 .9rem; background-color: var(--surface); }.scope-columns ul { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--text-dim); font-size: .8rem; line-height: 1.55; }.scope-columns li + li { margin-top: .55rem; }
 .challenge-host { padding: 0; overflow: hidden; }
 #challenge { scroll-margin-top: 5rem; }
+.challenge-host > #challenge { padding: clamp(1rem, 3vw, 1.8rem); }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 .student-workspace select { appearance: auto; background-image: none; }
 .lecture-reading { margin-top: 1.4rem; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--border); border-radius: 8px; background-color: var(--surface); }
 .lecture-reading h2 { margin: 0 0 .5rem; font-size: clamp(1.35rem, 3vw, 1.8rem); }

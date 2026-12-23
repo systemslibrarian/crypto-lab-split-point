@@ -32,6 +32,11 @@ const owners = {
   'forgotten sticky failure': 'fails closed on arguments, repeat calls and sticky failures',
   'game remains open after scoring': 'rejects wrong return types and calls after completion',
   'invalid answer accepted': 'rejects wrong return types and calls after completion',
+  'web random source returns zeros': 'draws a fresh crypto-random target and fresh keys for every game on the default platform',
+  'empty argument list refused': 'accepts no argument in the shapes the Python runner sends and refuses every other value',
+  'result names the guessed target': 'states every result text, the transcript and the post-game record',
+  'world counts record the guess as the bit': 'states every result text, the transcript and the post-game record',
+  'transcript reports the wrong view count': 'states every result text, the transcript and the post-game record',
 };
 
 const mutations = [
@@ -58,6 +63,11 @@ const mutations = [
     [challenge, 'if (raw !== 0 && raw !== 1) return fail', 'if (raw !== 0 && raw !== 1 && raw !== 2) return fail'],
     [challenge, '    return raw;\n  };', '    return raw as Bit;\n  };'],
   ]],
+  ['web random source returns zeros', [[challenge, 'randomBytes: (length) => crypto.getRandomValues(new Uint8Array(length)),', 'randomBytes: (length) => new Uint8Array(length),']]],
+  ['empty argument list refused', [[challenge, '(Array.isArray(raw) && raw.length === 0)', '(Array.isArray(raw) && raw.length === -1)']]],
+  ['result names the guessed target', [[challenge, 'The selected target was ${TARGETS[bit]}.', 'The selected target was ${TARGETS[guess]}.']]],
+  ['world counts record the guess as the bit', [[challenge, 'distinguishing: { bit, guess },', 'distinguishing: { bit: guess, guess },']]],
+  ['transcript reports the wrong view count', [[challenge, "${exposed.length === 1 ? 'view' : 'views'}", "${exposed.length === 2 ? 'view' : 'views'}"]]],
 ];
 
 const evidence = {

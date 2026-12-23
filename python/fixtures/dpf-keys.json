@@ -1,0 +1,130 @@
+{
+  "description": "Real Split Point DPF keys (domain 16) made from fixed root seeds, with each server's full-domain share. Checks the kit's pure-Python AES and DPF against the lab's TypeScript code.",
+  "source": "AES vectors: FIPS 197 Appendix C.1 and NIST SP 800-38A F.5.1. DPF keys: BGI tree DPF as this lab builds it (src/dpf), recomputed independently.",
+  "computed_with": "Python 3.14 with the cryptography package (AES-128 in ECB and CTR mode) and a separate 80-line scratch implementation of Gen and EvalAll; neither the lab's TypeScript nor the kit's code was used.",
+  "aes128": [
+    {
+      "source": "FIPS 197, Appendix C.1 (AES-128)",
+      "key": "000102030405060708090a0b0c0d0e0f",
+      "plaintext": "00112233445566778899aabbccddeeff",
+      "ciphertext": "69c4e0d86a7b0430d8cdb78070b4c55a"
+    },
+    {
+      "source": "NIST SP 800-38A, F.5.1 CTR-AES128.Encrypt, block 1 (input block and output block)",
+      "key": "2b7e151628aed2a6abf7158809cf4f3c",
+      "plaintext": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "ciphertext": "ec8cdf7398607cb0f2d21675ea9ea1e4"
+    }
+  ],
+  "domain_bits": 4,
+  "cases": [
+    {
+      "bit": 0,
+      "alpha": 3,
+      "root_seeds": [
+        "3d1f9a0c52e87b6604c1d9e2a75f3b18",
+        "a8604e2fd1937c5b0e46f2b9c3187d55"
+      ],
+      "views": [
+        {
+          "party": 0,
+          "serialized_hex": "043d1f9a0c52e87b6604c1d9e2a75f3b181ca387835d4d3e0267331c77b543236b03bf680e9effe5cab0ae52c7b672f63b89029e1798e174dd41ce3f232cc6fc3852390046c101300f2e0f479261a1405b69cd710301",
+          "share": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "party": 1,
+          "serialized_hex": "84a8604e2fd1937c5b0e46f2b9c3187d551ca387835d4d3e0267331c77b543236b03bf680e9effe5cab0ae52c7b672f63b89029e1798e174dd41ce3f232cc6fc3852390046c101300f2e0f479261a1405b69cd710301",
+          "share": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "bit": 1,
+      "alpha": 12,
+      "root_seeds": [
+        "c2e5097b14f86a3dd0b72e9145fa6c08",
+        "5b9e03d7a6c1482f97e4b06d2c3a1f89"
+      ],
+      "views": [
+        {
+          "party": 0,
+          "serialized_hex": "04c2e5097b14f86a3dd0b72e9145fa6c0897cf73f8889cfabe36a9d2a17670fa47012397d8c173ad453699bc322211a0fe33016759f823f1c56b62d2fc2ea6c1a24abe02c0f0cf1d95595c24ff85f4a4b2e3c9ba0300",
+          "share": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "party": 1,
+          "serialized_hex": "845b9e03d7a6c1482f97e4b06d2c3a1f8997cf73f8889cfabe36a9d2a17670fa47012397d8c173ad453699bc322211a0fe33016759f823f1c56b62d2fc2ea6c1a24abe02c0f0cf1d95595c24ff85f4a4b2e3c9ba0300",
+          "share": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

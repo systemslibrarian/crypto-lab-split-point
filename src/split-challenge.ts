@@ -142,7 +142,7 @@ export function createSplitChallenge(
       return {
         won,
         title: won ? 'Correct target' : 'Incorrect target',
-        detail: `Your guess was class ${guess}; the selected public target was ${TARGETS[bit]}.`,
+        detail: `You returned ${guess} (target ${TARGETS[guess]}). The selected target was ${TARGETS[bit]}.`,
         queries: transcript.map((entry) => ({ ...entry })),
         distinguishing: { bit, guess },
         record: { construction: 'Split Point BGI DPF', mode, domainSize: DOMAIN_SIZE, targets: [...TARGETS] },
