@@ -7,6 +7,9 @@ const expected = [
   '10.1007/978-3-642-55220-5_35',
   '10.1007/978-3-662-46803-6_12',
   '10.1109/SFCS.1995.492461',
+  '10.1109/sp.2007.23',
+  '10.4230/lipics.itc.2025.8',
+  '10.1109/jproc.2026.3716615',
 ] as const;
 
 /** The exhibits the labels and notes name, with the element id of each on the page. */
@@ -21,12 +24,14 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
 const html = readFileSync('index.html', 'utf8');
 
 describe('Further reading data', () => {
-  it('pins the four selected catalog sources and Crossref check date', () => {
+  it('pins the seven selected catalog sources and their check dates', () => {
     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
-      'EP2018-0707', 'CL16423', 'CL16425', 'CL19763',
+      'EP2018-0707', 'CL16423', 'CL16425', 'CL19763', 'CL18199', 'CL3845', 'CL046',
     ]);
-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
+    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual([
+      '2026-12-12', '2026-12-12', '2026-12-12', '2026-12-12', '2026-12-23', '2026-12-23', '2026-12-23',
+    ]);
     const markup = html.slice(
       html.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
       html.indexOf('<!-- END GENERATED FURTHER READING -->'),

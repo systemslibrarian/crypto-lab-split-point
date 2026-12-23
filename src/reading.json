@@ -30,5 +30,29 @@
     "catalogId": "CL19763",
     "checkedUtc": "2026-12-12",
     "note": "Exhibit 2 — Private Shelf: The basic two-database protocol supplies the full-length random-subset XOR baseline used by this comparison. Exhibit 3 — Query Scale: The basic protocol gives one query bit per database position for each server before later communication improvements."
+  },
+  {
+    "label": "Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary",
+    "citation": "Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148.",
+    "doi": "10.1109/sp.2007.23",
+    "catalogId": "CL18199",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 2 — Private Shelf: Its Byzantine-robust PIR protocol lets the user still compute the correct result when some of the responding servers return incorrect information; the tamper toggle here shows a two-server scheme with no such protection. Exhibit 4 — Trust Boundary: The same protocol keeps the query information-theoretically private against coalitions of up to all but one of the responding servers, and an extension keeps computational protection even if all of them collude, whereas one server holding both keys here sees α."
+  },
+  {
+    "label": "Exhibit 2 — Private Shelf",
+    "citation": "Bar Alon and Amos Beimel, “On the Definition of Malicious Private Information Retrieval,” 6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343, 2025, pp. 8:1–8:23.",
+    "doi": "10.4230/lipics.itc.2025.8",
+    "catalogId": "CL3845",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 2 — Private Shelf: Defines security for multi-server PIR when some servers are malicious and do not follow the protocol, and shows that some PIR protocols with error detection that meet the earlier property-based definition can still be attacked through selective abort. The tampered fetch here has no error detection at all, so the corrupted record comes back without any failure."
+  },
+  {
+    "label": "Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale",
+    "citation": "Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835.",
+    "doi": "10.1109/jproc.2026.3716615",
+    "catalogId": "CL046",
+    "checkedUtc": "2026-12-23",
+    "note": "Exhibit 2 — Private Shelf: A tutorial for readers new to PIR that describes schemes with information-theoretic or computational security, with a single server or with several non-colluding servers, the setting of this lab. Exhibit 3 — Query Scale: It characterizes the concrete efficiency of the main PIR design paradigms and gives guidance on choosing one in practice, beyond the two query sizes compared here."
   }
 ]

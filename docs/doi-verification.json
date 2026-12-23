@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-12",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex URL were added on 23 December 2026: their title, year, authors, volume and pages were checked against that OpenAlex record, and the venue name is the Master Catalog’s.",
   "records": [
     {
       "doi": "10.1145/2976749.2978429",
@@ -65,6 +65,51 @@
       "citation": "B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50.",
       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
       "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1109/sp.2007.23",
+      "title": "Improving the Robustness of Private Information Retrieval",
+      "authors": [
+        "Ian Goldberg"
+      ],
+      "year": 2007,
+      "venue": "2007 IEEE Symposium on Security and Privacy (SP ’07)",
+      "pages": "131-148",
+      "catalogId": "CL18199",
+      "citation": "Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2007.23",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.4230/lipics.itc.2025.8",
+      "title": "On the Definition of Malicious Private Information Retrieval",
+      "authors": [
+        "Bar Alon",
+        "Amos Beimel"
+      ],
+      "year": 2025,
+      "venue": "6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343",
+      "pages": "8:1-8:23",
+      "catalogId": "CL3845",
+      "citation": "Bar Alon and Amos Beimel, “On the Definition of Malicious Private Information Retrieval,” 6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343, 2025, pp. 8:1–8:23.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.4230/lipics.itc.2025.8",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/jproc.2026.3716615",
+      "title": "Private Information Retrieval: A Tutorial and Survey",
+      "authors": [
+        "Pranav Shriram Arunachalaramanan",
+        "Yue Chen",
+        "Ling Ren"
+      ],
+      "year": 2026,
+      "venue": "Proceedings of the IEEE, vol. 114, no. 6",
+      "pages": "809-835",
+      "catalogId": "CL046",
+      "citation": "Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/jproc.2026.3716615",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }
