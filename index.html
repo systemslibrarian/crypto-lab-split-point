@@ -80,6 +80,16 @@
       </header>
       <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
 
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#tree-microscope"><span class="exhibit-strip-num" aria-hidden="true">01</span> Tree Microscope</a></li>
+          <li><a class="exhibit-strip-item" href="#private-shelf"><span class="exhibit-strip-num" aria-hidden="true">02</span> Private Shelf</a></li>
+          <li><a class="exhibit-strip-item" href="#query-scale"><span class="exhibit-strip-num" aria-hidden="true">03</span> Query Scale</a></li>
+          <li><a class="exhibit-strip-item" href="#trust-boundary"><span class="exhibit-strip-num" aria-hidden="true">04</span> Trust Boundary</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">05</span> Challenge</a></li>
+        </ol>
+      </nav>
+
       <main>
         <section class="intro-band" aria-labelledby="intro-title">
           <p class="section-index">THE IDEA</p>
@@ -201,9 +211,37 @@
         <section class="lab-section challenge-host" id="challenge-host" aria-label="Challenge panel"></section>
       </main>
 
-      <section id="lecture-reading" class="lecture-reading" aria-labelledby="lecture-reading-title"></section>
+      <!-- BEGIN GENERATED FURTHER READING -->
 
-      <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Exhibit 1 — Tree Microscope, Exhibit 3 — Query Scale, Exhibit 4 — Trust Boundary, Challenge.</strong> Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1292–1303. <a href="https://doi.org/10.1145/2976749.2978429" target="_blank" rel="noopener noreferrer">doi:10.1145/2976749.2978429</a>. Exhibit 1 — Tree Microscope: The optimized tree construction explains the seed correction, control bits and full-domain evaluation shown here. Exhibit 3 — Query Scale: The optimized construction and full-domain evaluation distinction explain compact query keys alongside linear server work. Exhibit 4 — Trust Boundary: The verifiable-key discussion checks whether client keys encode an allowed function; it does not authenticate a server answer. Challenge: One key alone hides the point function, and the outputs of the two keys add up to it. The construction is built from a pseudorandom generator (here AES), so the hiding rests on AES.</li>
+      <li><strong>Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary, Challenge.</strong> Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” Lecture Notes in Computer Science, 2014, pp. 640–658. <a href="https://doi.org/10.1007/978-3-642-55220-5_35" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-55220-5_35</a>. Exhibit 2 — Private Shelf: The DPF definition and two-server PIR reduction explain why each server can fold its own share without receiving the target index. Exhibit 4 — Trust Boundary: The privacy definition is explicitly a one-key view, so giving one server both keys leaves that model. Challenge: The first definition of a DPF and its use for two-server PIR: why one server’s key should not show the index.</li>
+      <li><strong>Exhibit 1 — Tree Microscope, Challenge.</strong> Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Lecture Notes in Computer Science, 2015, pp. 337–367. <a href="https://doi.org/10.1007/978-3-662-46803-6_12" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-46803-6_12</a>. Exhibit 1 — Tree Microscope: Algorithms one and two give the earlier tree-construction lineage and the formal function-sharing syntax. Challenge: Its security game: two functions are chosen, and the adversary must tell which one a key was made for. The first exercise plays this game with targets 3 and 12.</li>
+      <li><strong>Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale.</strong> B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50. <a href="https://doi.org/10.1109/SFCS.1995.492461" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1995.492461</a>. Exhibit 2 — Private Shelf: The basic two-database protocol supplies the full-length random-subset XOR baseline used by this comparison. Exhibit 3 — Query Scale: The basic protocol gives one query bit per database position for each server before later communication improvements.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shelf-oracle/">Shelf Oracle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/">Oblivious Shelf</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-patron-shield/">Patron Shield</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

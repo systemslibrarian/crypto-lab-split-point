@@ -1,15 +1,14 @@
 import 'crypto-lab-hidden-bit/experiments/style.css';
 import './style.css';
 import { boot } from './ui/app';
-import { readingSectionMarkup } from './reading';
 import { mountSplitChallenge } from './student-challenge';
+import { trackExhibitStrip } from './ui/strip';
 
 boot();
 
 const challenge = document.getElementById('challenge-host');
 if (challenge) mountSplitChallenge(challenge);
-const reading = document.getElementById('lecture-reading');
-if (reading) reading.innerHTML = readingSectionMarkup();
+trackExhibitStrip();
 
 const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
 function activateChallengeHash(): void {

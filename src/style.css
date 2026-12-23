@@ -54,6 +54,57 @@ a:hover { color: #9de8ff; }
 .challenge-callout a { display: block; padding: .8rem 1rem; color: var(--text); font-weight: 800; text-decoration: none; }
 .challenge-callout a:hover { background-color: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); }
 
+/* The exhibit strip: a jump menu to exhibits 01 to 04 and the Challenge. --strip-line is the cell
+   boundary: 4.64:1 against the page and 3.70:1 against a hovered cell. Each cell draws its own top and
+   left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 main { display: grid; gap: 1.4rem; }
 h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: 0; }
 .intro-band { display: grid; grid-template-columns: minmax(9rem, .32fr) 1fr; gap: 1rem 2.5rem; padding: 1.5rem 0 2.1rem; }
@@ -117,20 +168,48 @@ input[aria-invalid="true"] { border-color: var(--alarm); box-shadow: 0 0 0 1px v
 
 .threat-grid { display: grid; grid-template-columns: minmax(14rem, .35fr) 1fr; gap: 1rem; }.collusion-view { min-width: 0; padding: 1rem; border: 1px solid var(--border); border-radius: 6px; background-color: var(--surface-soft); }.collusion-view p { margin: .7rem 0 0; color: var(--text-dim); font-size: .84rem; line-height: 1.5; }.collusion-alarm { border-color: #bd6c73; background-color: #321920; }.collusion-bits { grid-template-columns: repeat(16, minmax(1.6rem, 1fr)); gap: .25rem; margin-top: .8rem; }.collusion-bits .tree-node { min-width: 1.6rem; min-height: 34px; }
 .scope-band { display: grid; grid-template-columns: .75fr 1.25fr; gap: 2rem; padding: 2.4rem 0; }.scope-band > div:first-child > p:last-child { color: var(--text-dim); line-height: 1.65; }.scope-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }.scope-columns details { border: 1px solid var(--border); border-radius: 6px; padding: 0 .9rem; background-color: var(--surface); }.scope-columns ul { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--text-dim); font-size: .8rem; line-height: 1.55; }.scope-columns li + li { margin-top: .55rem; }
-.challenge-host { padding: 0; overflow: hidden; }
-#challenge { scroll-margin-top: 5rem; }
+.challenge-host { padding: 0; overflow: clip; }
+/* A strip link lands its target just under the sticky top bar. */
+main > .lab-section, #challenge { scroll-margin-top: 5rem; }
 .challenge-host > #challenge { padding: clamp(1rem, 3vw, 1.8rem); }
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 .student-workspace select { appearance: auto; background-image: none; }
-.lecture-reading { margin-top: 1.4rem; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--border); border-radius: 8px; background-color: var(--surface); }
-.lecture-reading h2 { margin: 0 0 .5rem; font-size: clamp(1.35rem, 3vw, 1.8rem); }
-.lecture-reading > p { margin: 0 0 1rem; color: var(--text-dim); line-height: 1.6; }
-.reading-list { display: grid; gap: 1rem; margin: 0; padding-left: 1.25rem; }
-.reading-list li { padding-left: .25rem; line-height: 1.55; }
-.reading-list a { overflow-wrap: anywhere; }
-.reading-refs { display: block; color: var(--amber); font-weight: 800; }
-.reading-why { margin: .35rem 0 0; color: var(--text-muted); font-size: .84rem; line-height: 1.55; }
-.scripture-footer { margin-top: 1rem; padding: 1.5rem 0 2.2rem; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: .82rem; line-height: 1.5; }.scripture-footer p { margin: 0; }
+
+/* The end of the page: Further reading, Related demos, the scripture footer. #app is the content
+   column, so they share the exhibits' left and right edges. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
+
 .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 
 @media (max-width: 900px) { .control-deck, .meter-layout { grid-template-columns: 1fr 1fr; }.control-deck > :first-child, .meter-bars { grid-column: 1 / -1; }.pir-workbench, .scope-band { grid-template-columns: 1fr; }.privacy-grid { grid-template-columns: 1fr; }.trace-strip { grid-template-columns: 1fr; }.trace-strip > div { min-width: 0; }.scope-columns { grid-template-columns: 1fr 1fr; } }

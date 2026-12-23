@@ -111,8 +111,8 @@ export async function driveAllStates(page: Page, label: string): Promise<void> {
   await closedScope.locator('summary').click();
   await scan(page, `${label}: non-goals disclosed`);
 
-  await expect(page.locator('#lecture-reading')).toBeVisible();
-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+  await expect(page.locator('#further-reading')).toBeVisible();
+  await expect(page.locator('main #further-reading')).toHaveCount(0);
   await page.locator('#student-exercise').selectOption('both-keys');
   const worked = page.locator('#student-worked');
   if ((await worked.getAttribute('open')) === null) await worked.locator('summary').click();

@@ -1,0 +1,70 @@
+{
+  "checkedUtc": "2026-12-12",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.1145/2976749.2978429",
+      "title": "Function Secret Sharing",
+      "authors": [
+        "Elette Boyle",
+        "Niv Gilboa",
+        "Yuval Ishai"
+      ],
+      "year": 2016,
+      "venue": "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security",
+      "pages": "1292-1303",
+      "catalogId": "EP2018-0707",
+      "citation": "Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1292–1303.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1007/978-3-642-55220-5_35",
+      "title": "Distributed Point Functions and Their Applications",
+      "authors": [
+        "Niv Gilboa",
+        "Yuval Ishai"
+      ],
+      "year": 2014,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "640-658",
+      "catalogId": "CL16423",
+      "citation": "Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” Lecture Notes in Computer Science, 2014, pp. 640–658.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1007/978-3-662-46803-6_12",
+      "title": "Function Secret Sharing",
+      "authors": [
+        "Elette Boyle",
+        "Niv Gilboa",
+        "Yuval Ishai"
+      ],
+      "year": 2015,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "337-367",
+      "catalogId": "CL16425",
+      "citation": "Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Lecture Notes in Computer Science, 2015, pp. 337–367.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1109/SFCS.1995.492461",
+      "title": "Private information retrieval",
+      "authors": [
+        "B. Chor",
+        "O. Goldreich",
+        "E. Kushilevitz",
+        "M. Sudan"
+      ],
+      "year": 1995,
+      "venue": "Proceedings of IEEE 36th Annual Foundations of Computer Science",
+      "pages": "41-50",
+      "catalogId": "CL19763",
+      "citation": "B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    }
+  ]
+}

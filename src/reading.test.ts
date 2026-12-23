@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { READING_DATA, readingSectionMarkup, withReading } from './reading';
+import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading';
 
 const expected = [
   '10.1145/2976749.2978429',
@@ -9,14 +9,28 @@ const expected = [
   '10.1109/SFCS.1995.492461',
 ] as const;
 
+/** The exhibits the labels and notes name, with the element id of each on the page. */
+const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+  'Exhibit 1 — Tree Microscope': 'tree-microscope',
+  'Exhibit 2 — Private Shelf': 'private-shelf',
+  'Exhibit 3 — Query Scale': 'query-scale',
+  'Exhibit 4 — Trust Boundary': 'trust-boundary',
+  Challenge: 'challenge',
+};
+
+const html = readFileSync('index.html', 'utf8');
+
 describe('Further reading data', () => {
   it('pins the four selected catalog sources and Crossref check date', () => {
-    expect(Object.values(READING_DATA.papers).map((paper) => paper.doi)).toEqual(expected);
-    expect(Object.values(READING_DATA.papers).map((paper) => paper.library)).toEqual([
+    expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+    expect(READING_LIST.map((record) => record.catalogId)).toEqual([
       'EP2018-0707', 'CL16423', 'CL16425', 'CL19763',
     ]);
-    expect(Object.values(READING_DATA.papers).every((paper) => paper.checkedUtc === '2026-12-12')).toBe(true);
-    const markup = readingSectionMarkup();
+    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
+    const markup = html.slice(
+      html.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
+      html.indexOf('<!-- END GENERATED FURTHER READING -->'),
+    );
     for (const doi of expected) {
       expect(markup).toContain(`href="https://doi.org/${doi}"`);
       expect(markup).toContain(`>doi:${doi}</a>`);
@@ -24,13 +38,27 @@ describe('Further reading data', () => {
   });
 
   it('names only real exhibit ids and keeps Challenge card notes free of decimal fractions', () => {
-    const html = readFileSync('index.html', 'utf8');
     for (const id of ['tree-microscope', 'private-shelf', 'query-scale', 'trust-boundary']) {
       expect(html).toContain(`id="${id}"`);
     }
     expect(readFileSync('src/student-challenge.ts', 'utf8')).toContain("section.id = 'challenge'");
+    const named = new Set<string>();
+    for (const record of READING_LIST) {
+      for (const label of record.label.split(', ')) {
+        named.add(label);
+        expect(record.note).toContain(`${label}: `);
+      }
+    }
+    expect([...named].sort()).toEqual(Object.keys(EXHIBIT_IDS).sort());
+    // The exhibit strip links the same five places, in page order.
+    expect([...html.matchAll(/class="exhibit-strip-item" href="#([^"]+)"/g)].map((match) => match[1]))
+      .toEqual(Object.values(EXHIBIT_IDS));
     const card = withReading('challenge', { construction: 'c', game: 'g', budget: 'b', predict: 'p' });
     expect(card.notes?.join(' ')).not.toMatch(/\b\d+\.\d+\b/);
+    // The card's sentence is the one that closes that source's Further reading note.
+    for (const entry of EXHIBIT_NOTES.challenge) {
+      expect(READING_LIST.find((record) => record.doi === entry.paper)?.note.endsWith(entry.why)).toBe(true);
+    }
   });
 
   it('keeps README source links synchronized', () => {

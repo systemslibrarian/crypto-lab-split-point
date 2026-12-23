@@ -45,12 +45,20 @@ Distributed point functions are a compact foundation for two-server PIR and func
 
 ## Primary Sources
 
-- **Tree Microscope, Query Scale and Challenge.** Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” *Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security*, 2016, pp. 1292–1303. [doi:10.1145/2976749.2978429](https://doi.org/10.1145/2976749.2978429). The library copy is the saved 2018 full version titled “Function Secret Sharing: Improvements and Extensions.”
-- **Private Shelf, Trust Boundary and Challenge.** Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” *Lecture Notes in Computer Science*, 2014, pp. 640–658. [doi:10.1007/978-3-642-55220-5_35](https://doi.org/10.1007/978-3-642-55220-5_35)
-- **Tree Microscope and Challenge.** Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” *Lecture Notes in Computer Science*, 2015, pp. 337–367. [doi:10.1007/978-3-662-46803-6_12](https://doi.org/10.1007/978-3-662-46803-6_12)
-- **Private Shelf and Query Scale.** B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” *Proceedings of IEEE 36th Annual Foundations of Computer Science*, 1995, pp. 41–50. [doi:10.1109/SFCS.1995.492461](https://doi.org/10.1109/SFCS.1995.492461)
+<!-- BEGIN GENERATED FURTHER READING -->
 
-**Sources reviewed 15 November and rechecked 12 December 2026:** every paper above was read in the Crypto Papers library, and each DOI’s title, authors, venue and pages were checked against Crossref. The first two historical DOI repairs remain in place — both had pointed at a different chapter of the right proceedings volume (`…55220-5_26` opens Durvaux, Standaert & Veyrat-Charvillon, “How to Certify the Leakage of a Chip?”, and `…46803-6_20` opens Chen, Gay & Wee, “Improved Dual System ABE in Prime-Order Groups via Predicate Encodings”). The CCS citation uses Crossref’s published title while the library copy is the expanded saved version.
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Exhibit 1 — Tree Microscope, Exhibit 3 — Query Scale, Exhibit 4 — Trust Boundary, Challenge.** Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1292–1303. [doi:10.1145/2976749.2978429](https://doi.org/10.1145/2976749.2978429). Exhibit 1 — Tree Microscope: The optimized tree construction explains the seed correction, control bits and full-domain evaluation shown here. Exhibit 3 — Query Scale: The optimized construction and full-domain evaluation distinction explain compact query keys alongside linear server work. Exhibit 4 — Trust Boundary: The verifiable-key discussion checks whether client keys encode an allowed function; it does not authenticate a server answer. Challenge: One key alone hides the point function, and the outputs of the two keys add up to it. The construction is built from a pseudorandom generator (here AES), so the hiding rests on AES.
+- **Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary, Challenge.** Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” Lecture Notes in Computer Science, 2014, pp. 640–658. [doi:10.1007/978-3-642-55220-5_35](https://doi.org/10.1007/978-3-642-55220-5_35). Exhibit 2 — Private Shelf: The DPF definition and two-server PIR reduction explain why each server can fold its own share without receiving the target index. Exhibit 4 — Trust Boundary: The privacy definition is explicitly a one-key view, so giving one server both keys leaves that model. Challenge: The first definition of a DPF and its use for two-server PIR: why one server’s key should not show the index.
+- **Exhibit 1 — Tree Microscope, Challenge.** Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Lecture Notes in Computer Science, 2015, pp. 337–367. [doi:10.1007/978-3-662-46803-6_12](https://doi.org/10.1007/978-3-662-46803-6_12). Exhibit 1 — Tree Microscope: Algorithms one and two give the earlier tree-construction lineage and the formal function-sharing syntax. Challenge: Its security game: two functions are chosen, and the adversary must tell which one a key was made for. The first exercise plays this game with targets 3 and 12.
+- **Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale.** B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50. [doi:10.1109/SFCS.1995.492461](https://doi.org/10.1109/SFCS.1995.492461). Exhibit 2 — Private Shelf: The basic two-database protocol supplies the full-length random-subset XOR baseline used by this comparison. Exhibit 3 — Query Scale: The basic protocol gives one query bit per database position for each server before later communication improvements.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by `npm run reading:write`; `docs/doi-verification.json` holds one bibliographic record per DOI.
+
+**Sources reviewed 15 November and rechecked 12 December 2026:** every paper above was read in the Crypto Papers library, and each DOI’s title, authors, venue and pages were checked against Crossref. The first two historical DOI repairs remain in place — both had pointed at a different chapter of the right proceedings volume (`…55220-5_26` opens Durvaux, Standaert & Veyrat-Charvillon, “How to Certify the Leakage of a Chip?”, and `…46803-6_20` opens Chen, Gay & Wee, “Improved Dual System ABE in Prime-Order Groups via Predicate Encodings”). The CCS citation uses Crossref’s published title while the library copy is the saved 2018 full version titled “Function Secret Sharing: Improvements and Extensions.”
 
 ## How to Run Locally
 
@@ -74,9 +82,13 @@ The Challenge lazy-loads shared component release `2026.12.10.1` from immutable 
 
 ## Related Demos
 
-- [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) — the single-server PIR boundary this lab deliberately does not cross.
-- [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/) — private shelf access and the full-length XOR-query baseline.
-- [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/) — privacy vocabulary around a reader and a catalog.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shelf Oracle](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/)
+- [Oblivious Shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/)
+- [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 

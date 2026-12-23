@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Exhibit 1 — Tree Microscope, Exhibit 3 — Query Scale, Exhibit 4 — Trust Boundary, Challenge",
+    "citation": "Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1292–1303.",
+    "doi": "10.1145/2976749.2978429",
+    "catalogId": "EP2018-0707",
+    "checkedUtc": "2026-12-12",
+    "note": "Exhibit 1 — Tree Microscope: The optimized tree construction explains the seed correction, control bits and full-domain evaluation shown here. Exhibit 3 — Query Scale: The optimized construction and full-domain evaluation distinction explain compact query keys alongside linear server work. Exhibit 4 — Trust Boundary: The verifiable-key discussion checks whether client keys encode an allowed function; it does not authenticate a server answer. Challenge: One key alone hides the point function, and the outputs of the two keys add up to it. The construction is built from a pseudorandom generator (here AES), so the hiding rests on AES."
+  },
+  {
+    "label": "Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary, Challenge",
+    "citation": "Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” Lecture Notes in Computer Science, 2014, pp. 640–658.",
+    "doi": "10.1007/978-3-642-55220-5_35",
+    "catalogId": "CL16423",
+    "checkedUtc": "2026-12-12",
+    "note": "Exhibit 2 — Private Shelf: The DPF definition and two-server PIR reduction explain why each server can fold its own share without receiving the target index. Exhibit 4 — Trust Boundary: The privacy definition is explicitly a one-key view, so giving one server both keys leaves that model. Challenge: The first definition of a DPF and its use for two-server PIR: why one server’s key should not show the index."
+  },
+  {
+    "label": "Exhibit 1 — Tree Microscope, Challenge",
+    "citation": "Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Lecture Notes in Computer Science, 2015, pp. 337–367.",
+    "doi": "10.1007/978-3-662-46803-6_12",
+    "catalogId": "CL16425",
+    "checkedUtc": "2026-12-12",
+    "note": "Exhibit 1 — Tree Microscope: Algorithms one and two give the earlier tree-construction lineage and the formal function-sharing syntax. Challenge: Its security game: two functions are chosen, and the adversary must tell which one a key was made for. The first exercise plays this game with targets 3 and 12."
+  },
+  {
+    "label": "Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale",
+    "citation": "B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50.",
+    "doi": "10.1109/SFCS.1995.492461",
+    "catalogId": "CL19763",
+    "checkedUtc": "2026-12-12",
+    "note": "Exhibit 2 — Private Shelf: The basic two-database protocol supplies the full-length random-subset XOR baseline used by this comparison. Exhibit 3 — Query Scale: The basic protocol gives one query bit per database position for each server before later communication improvements."
+  }
+]
