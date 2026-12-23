@@ -23,8 +23,9 @@ SOLUTION = (ROOT / "solutions" / "recover_target.py").read_text(encoding="utf-8"
 BASELINE = (ROOT / "solutions" / "one_key_baseline.py").read_text(encoding="utf-8")
 ONE_KEY_STARTER = (ROOT / "starters" / "one_key.py").read_text(encoding="utf-8")
 BOTH_KEYS_STARTER = (ROOT / "starters" / "both_keys.py").read_text(encoding="utf-8")
-# The solution with its idea removed: it looks at one share only.
-CONTROL = SOLUTION.replace('point = xor(left, right).index(1)', 'point = right.index(1)')
+# The solution with its idea removed: it looks at one share only. find() gives -1
+# when that share has no 1 at all (chance 2^-16), where index() would stop the game.
+CONTROL = SOLUTION.replace('point = xor(left, right).index(1)', 'point = right.find(1)')
 
 
 def seeds(bit):

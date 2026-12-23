@@ -11,8 +11,9 @@ const BOTH_KEYS_SOLUTION = `def adversary(oracle) -> int:
     return 0 if point == sample["targets"][0] else 1
 `;
 
-// The worked program with its idea removed: it reads one share only.
-const ONE_SHARE_CONTROL = BOTH_KEYS_SOLUTION.replace('point = xor(left, right).index(1)', 'point = right.index(1)');
+// The worked program with its idea removed: it reads one share only. find() gives -1
+// when that share has no 1 at all (chance 2^-16), where index() would stop the batch.
+const ONE_SHARE_CONTROL = BOTH_KEYS_SOLUTION.replace('point = xor(left, right).index(1)', 'point = right.find(1)');
 
 async function enter(page: Page): Promise<void> {
   await boot(page);
